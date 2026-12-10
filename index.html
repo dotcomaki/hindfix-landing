@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hindfix: your bugs are the benchmark (preview)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F0EA}
+a{color:#111111}a:hover{color:#111111;background:#D7FF3A}
+.mono{font-family:'JetBrains Mono',monospace}
+.cond{font-family:Archivo,sans-serif;font-stretch:68%;font-weight:900;text-transform:uppercase;letter-spacing:-0.01em}
+.it{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;text-transform:none;font-stretch:100%;letter-spacing:-0.02em}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase}
+.navl{font-family:'JetBrains Mono',monospace;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;padding:12px 2px;text-decoration:none}
+button.navl{background:none;border:none;color:#111111;cursor:pointer}button.navl:hover{background:#D7FF3A}
+button.mono{border:none;cursor:pointer}
+.vcard{position:absolute;top:6px;right:0;width:430px;transform:rotate(-2deg);box-shadow:8px 8px 0 #111111}
+.hl{background:linear-gradient(transparent 58%,#D7FF3A 58%,#D7FF3A 90%,transparent 90%);padding:0 10px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:4px 7px;background:#111111;color:#D7FF3A}
+.chip.x{background:#F2F0EA;color:#111111;text-decoration:line-through}
+@media (max-width:1240px){.vcard{position:static;transform:none;margin-top:28px;width:auto;max-width:430px}}
+@media (max-width:720px){
+.srow{grid-template-columns:28px minmax(0,1fr) auto !important;gap:8px 12px !important}
+.srow .cond{font-size:26px !important}
+.sbar{grid-column:2/-1;grid-row:2;height:14px !important}.sbar>div{height:14px !important}
+.scost{grid-column:2/-1;grid-row:3;text-align:left !important}
+.srow>span:nth-child(4){font-size:30px !important}
+.sctl>span:nth-child(3),.sctl>span:nth-child(5){display:none}
+.sctl>span:nth-child(4){font-size:20px !important}
+.navl{padding:10px 0}
+nav[aria-label=Main]{gap:16px !important}
+.vcard{box-shadow:6px 6px 0 #111111}
+.hl{padding:0 4px}
+}
+.hm{border-collapse:separate;border-spacing:0;overflow:clip}
+.hm th,.hm td{border-right:1px solid #111111;border-bottom:1px solid #111111;padding:0;text-align:left;vertical-align:middle}
+.hm tbody tr:last-child td,.hm tbody tr:last-child th{border-bottom:none}
+.hm tr td:last-child,.hm tr th:last-child{border-right:none}
+</style>
+
+<style>html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+</head><body>
+<div style="font-family: Archivo, system-ui, sans-serif; color: #111111; background: #F2F0EA">
+
+<header style="border-bottom: 1px solid #111111; padding: 0 clamp(18px, 2.2vw, 32px)">
+<div style="max-width: 1376px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px">
+<div class="mono" style="display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700">
+<svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M12 1 2 9l10 8z M24 1 14 9l10 8z" fill="#111111"></path></svg>
+hindfix
+</div>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px">
+<a class="navl" href="#tape">The idea</a>
+<a class="navl" href="#scores">Scores</a>
+<a class="navl" href="#rules">Rules</a>
+<a class="navl" href="#scores">Example scores</a>
+</nav>
+</div>
+</header>
+
+<section style="padding: clamp(28px, 3.9vw, 56px) clamp(18px, 2.2vw, 32px) 0">
+<div style="max-width: 1376px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-bottom: 28px">
+<span class="lbl">An exam your AI hasn't seen</span>
+<span class="lbl">Graded by your own tests</span>
+</div>
+<div style="position: relative">
+<h1 class="cond" style="margin: 0; font-size: clamp(56px, 13.06vw, 188px); line-height: 0.86">Your bugs<br>are the <span class="it hl" style="font-size: clamp(62px, 14.31vw, 206px); text-transform: lowercase">benchmark</span></h1>
+<div class="vcard" style="background: #D7FF3A; border: 2px solid #111111; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span class="lbl" style="font-weight: 700">● Graded · 7be14a</span><span class="lbl">11 Nov</span></div>
+<div style="font-size: 18px; font-weight: 700; line-height: 1.25">fix: refund rounds to the wrong currency</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip">Fable ✓</span><span class="chip">GPT ✓</span><span class="chip">Opus ✓</span><span class="chip">Sonnet ✓</span><span class="chip">Gemini ✓</span><span class="chip x">Haiku ✗</span></div>
+<div class="mono" style="font-size: 13px; border-top: 1px solid #111111; padding-top: 8px">5 of 6 fixed it · judged by your test, not a rubric</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px; align-items: end; padding: 44px 0 56px">
+<p style="margin: 0; font-size: 22px; line-height: 1.45; max-width: 560px">hindfix winds your repository back to the moment before each bug was fixed, hands the bug to an AI agent, and lets the test your team wrote decide whether it got it right.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end">
+<a href="#start" class="mono" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background: #111111; color: #F2F0EA; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none">Run it on your repo</a>
+<a href="#scores" class="mono" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border: 1px solid #111111; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none">See example scores</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tape" style="background: #111111; color: #F2F0EA; padding: 40px clamp(18px, 2.2vw, 32px) 44px">
+<div style="max-width: 1376px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><span class="lbl" style="color: #A8A59C">northwind/checkout-service · main · example</span><span class="lbl" style="color: #D7FF3A">◀◀ rewinding to c03e7d</span></div>
+<div style="overflow-x: auto">
+<div style="min-width: 1100px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-top: 1px solid #45433D">
+<div style="border-right: 1px solid #45433D; padding: 18px 14px 0; display: flex; flex-direction: column; gap: 8px; min-height: 150px"><span class="mono" style="font-size: 12px; color: #A8A59C">08 Nov</span><span class="mono" style="font-size: 13px">e4a1c9</span><span style="font-size: 14px; color: #A8A59C">feat: wallet top-ups</span></div>
+<div style="border-right: 1px solid #45433D; padding: 18px 14px 0; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: #A8A59C">09 Nov</span><span class="mono" style="font-size: 13px">a91f2c</span><span style="font-size: 14px; color: #A8A59C">feat: save cards for later</span></div>
+<div style="border-right: 1px solid #45433D; padding: 18px 14px 0; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: #A8A59C">10 Nov</span><span class="mono" style="font-size: 13px">5d0b77</span><span style="font-size: 14px; color: #A8A59C">chore: bump stripe sdk</span></div>
+<div style="background: #D7FF3A; color: #111111; padding: 18px 14px 14px; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; font-weight: 700">11 Nov · agent starts here</span><span class="mono" style="font-size: 13px">c03e7d</span><span style="font-size: 14px; font-weight: 600">Code only. No history, no fix, no test.</span></div>
+<div style="border-right: 1px solid #45433D; padding: 18px 14px 0; display: flex; flex-direction: column; gap: 8px; outline: 1px dashed #D7FF3A; outline-offset: -1px"><span class="mono" style="font-size: 12px; color: #D7FF3A">12 Nov · the real fix</span><span class="mono" style="font-size: 13px">7be14a</span><span style="font-size: 14px">fix: refund rounds to the wrong currency</span></div>
+<div style="border-right: 1px solid #45433D; padding: 18px 14px 0; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: #A8A59C">14 Nov</span><span class="mono" style="font-size: 13px">91cc02</span><span style="font-size: 14px; color: #A8A59C">docs: webhook retries</span></div>
+<div style="border-right: 1px solid #45433D; padding: 18px 14px 0; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: #A8A59C">15 Nov · fix</span><span class="mono" style="font-size: 13px">3f8e10</span><span style="font-size: 14px; color: #A8A59C">fix: duplicate receipts on retry</span></div>
+<div style="padding: 18px 14px 0; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: #A8A59C">HEAD</span><span class="mono" style="font-size: 13px">b72d4e</span><span style="font-size: 14px; color: #A8A59C">…48 fixes like this one</span></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px; border-top: 1px solid #45433D; padding-top: 22px">
+<div style="display: flex; gap: 14px"><span class="mono" style="color: #D7FF3A">01</span><span style="font-size: 16px; line-height: 1.5">Find every fix that came with a test.</span></div>
+<div style="display: flex; gap: 14px"><span class="mono" style="color: #D7FF3A">02</span><span style="font-size: 16px; line-height: 1.5">Prove the test fails before and passes after.</span></div>
+<div style="display: flex; gap: 14px"><span class="mono" style="color: #D7FF3A">03</span><span style="font-size: 16px; line-height: 1.5">Rewind, hand over the bug report, wait.</span></div>
+<div style="display: flex; gap: 14px"><span class="mono" style="color: #D7FF3A">04</span><span style="font-size: 16px; line-height: 1.5">Score with the hidden test. Nothing else counts.</span></div>
+</div>
+</div>
+</section>
+
+<section style="padding: clamp(56px, 7.6vw, 110px) clamp(18px, 2.2vw, 32px); border-bottom: 1px solid #111111">
+<div style="max-width: 1376px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 16px; border-top: 6px solid #111111; padding-top: 22px"><span class="lbl">Problem</span><div class="cond" style="font-size: clamp(36px, 4.03vw, 58px); line-height: 0.92">Public benchmarks get <span class="it" style="font-size: clamp(40px, 4.44vw, 64px)">memorised</span></div></div>
+<div style="display: flex; flex-direction: column; gap: 16px; border-top: 6px solid #111111; padding-top: 22px"><span class="lbl">Insight</span><div class="cond" style="font-size: clamp(36px, 4.03vw, 58px); line-height: 0.92">Your history <span class="it" style="font-size: clamp(40px, 4.44vw, 64px)">can't</span> be</div></div>
+<div style="display: flex; flex-direction: column; gap: 16px; border-top: 6px solid #111111; padding-top: 22px"><span class="lbl">So</span><div class="cond" style="font-size: clamp(36px, 4.03vw, 58px); line-height: 0.92">Test the agent on <span class="it" style="font-size: clamp(40px, 4.44vw, 64px)">that</span></div></div>
+</div>
+</section>
+
+<section id="scores" style="padding: clamp(56px, 7.6vw, 110px) clamp(18px, 2.2vw, 32px) 0">
+<div style="max-width: 1376px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<h2 class="cond" style="margin: 0; font-size: clamp(34px, 7.78vw, 112px); line-height: 0.88">The <span class="it" style="font-size: clamp(37px, 8.61vw, 124px)">scoreboard</span></h2>
+<div style="display: flex; flex-direction: column; gap: 6px; text-align: right"><span class="lbl">checkout-service · 48 bugs · 3 labs</span><span class="lbl" style="background: #111111; color: #F2F0EA; padding: 4px 8px; align-self: flex-end">Example data</span></div>
+</div>
+<div style="border-top: 1px solid #111111">
+<div class="srow" style="display: grid; grid-template-columns: 70px minmax(180px, 1.2fr) minmax(0, 3fr) 160px 130px; align-items: center; gap: 20px; border-bottom: 1px solid #111111; padding: 16px 0"><span class="mono" style="font-size: 14px">01</span><div style="display: flex; flex-direction: column; gap: 2px"><span class="cond" style="font-size: 38px">Fable 5.2</span><span class="lbl" style="color: #55524A">Anthropic</span></div><div class="sbar" style="height: 28px; background: #E3E0D6"><div style="width: 85%; height: 28px; background: #D7FF3A; border-right: 3px solid #111111"></div></div><span class="mono" style="font-size: clamp(32px, 3.61vw, 52px); font-weight: 700; text-align: right; letter-spacing: -0.04em">85%</span><span class="mono scost" style="font-size: 13px; text-align: right">$0.42 / fix</span></div>
+<div class="srow" style="display: grid; grid-template-columns: 70px minmax(180px, 1.2fr) minmax(0, 3fr) 160px 130px; align-items: center; gap: 20px; border-bottom: 1px solid #111111; padding: 16px 0"><span class="mono" style="font-size: 14px">02</span><div style="display: flex; flex-direction: column; gap: 2px"><span class="cond" style="font-size: 38px">GPT-5.5</span><span class="lbl" style="color: #55524A">OpenAI</span></div><div class="sbar" style="height: 28px; background: #E3E0D6"><div style="width: 83%; height: 28px; background: #111111"></div></div><span class="mono" style="font-size: clamp(32px, 3.61vw, 52px); font-weight: 700; text-align: right; letter-spacing: -0.04em">83%</span><span class="mono scost" style="font-size: 13px; text-align: right">$0.32 / fix</span></div>
+<div class="srow" style="display: grid; grid-template-columns: 70px minmax(180px, 1.2fr) minmax(0, 3fr) 160px 130px; align-items: center; gap: 20px; border-bottom: 1px solid #111111; padding: 16px 0"><span class="mono" style="font-size: 14px">03</span><div style="display: flex; flex-direction: column; gap: 2px"><span class="cond" style="font-size: 38px">Opus 5.5</span><span class="lbl" style="color: #55524A">Anthropic</span></div><div class="sbar" style="height: 28px; background: #E3E0D6"><div style="width: 81%; height: 28px; background: #111111"></div></div><span class="mono" style="font-size: clamp(32px, 3.61vw, 52px); font-weight: 700; text-align: right; letter-spacing: -0.04em">81%</span><span class="mono scost" style="font-size: 13px; text-align: right">$0.22 / fix</span></div>
+<div class="srow" style="display: grid; grid-template-columns: 70px minmax(180px, 1.2fr) minmax(0, 3fr) 160px 130px; align-items: center; gap: 20px; border-bottom: 1px solid #111111; padding: 16px 0"><span class="mono" style="font-size: 14px">04</span><div style="display: flex; flex-direction: column; gap: 2px"><span class="cond" style="font-size: 38px">Sonnet 5.5</span><span class="lbl" style="color: #55524A">Anthropic</span></div><div class="sbar" style="height: 28px; background: #E3E0D6"><div style="width: 77%; height: 28px; background: #111111"></div></div><span class="mono" style="font-size: clamp(32px, 3.61vw, 52px); font-weight: 700; text-align: right; letter-spacing: -0.04em">77%</span><span class="mono scost" style="font-size: 13px; text-align: right">$0.12 / fix</span></div>
+<div class="srow" style="display: grid; grid-template-columns: 70px minmax(180px, 1.2fr) minmax(0, 3fr) 160px 130px; align-items: center; gap: 20px; border-bottom: 1px solid #111111; padding: 16px 0"><span class="mono" style="font-size: 14px">05</span><div style="display: flex; flex-direction: column; gap: 2px"><span class="cond" style="font-size: 38px">Gemini 3.1 Pro</span><span class="lbl" style="color: #55524A">Google</span></div><div class="sbar" style="height: 28px; background: #E3E0D6"><div style="width: 73%; height: 28px; background: #111111"></div></div><span class="mono" style="font-size: clamp(32px, 3.61vw, 52px); font-weight: 700; text-align: right; letter-spacing: -0.04em">73%</span><span class="mono scost" style="font-size: 13px; text-align: right">$0.15 / fix</span></div>
+<div class="srow" style="display: grid; grid-template-columns: 70px minmax(180px, 1.2fr) minmax(0, 3fr) 160px 130px; align-items: center; gap: 20px; border-bottom: 1px solid #111111; padding: 16px 0"><span class="mono" style="font-size: 14px">06</span><div style="display: flex; flex-direction: column; gap: 2px"><span class="cond" style="font-size: 38px">Haiku 5.5</span><span class="lbl" style="color: #55524A">Anthropic</span></div><div class="sbar" style="height: 28px; background: #E3E0D6"><div style="width: 52%; height: 28px; background: #111111"></div></div><span class="mono" style="font-size: clamp(32px, 3.61vw, 52px); font-weight: 700; text-align: right; letter-spacing: -0.04em">52%</span><span class="mono scost" style="font-size: 13px; text-align: right">$0.01 / fix</span></div>
+<div class="srow sctl" style="display: grid; grid-template-columns: 70px minmax(180px, 1.2fr) minmax(0, 3fr) 160px 130px; align-items: center; gap: 20px; border-bottom: 1px solid #111111; padding: 14px 0; color: #55524A"><span class="mono" style="font-size: 14px">ctl</span><span class="mono" style="font-size: 15px">oracle · real fix</span><span class="mono" style="font-size: 13px">must be 100% or the run is void</span><span class="mono" style="font-size: 24px; font-weight: 700; text-align: right">100%</span><span class="mono" style="font-size: 13px; text-align: right">harness ok</span></div>
+</div>
+</div>
+</section>
+
+<section style="padding: clamp(56px, 7.6vw, 110px) clamp(18px, 2.2vw, 32px)">
+<div style="max-width: 1376px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 56px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h2 class="cond" style="margin: 0; font-size: clamp(29px, 6.67vw, 96px); line-height: 0.88">No model wins <span class="it" style="font-size: clamp(32px, 7.36vw, 106px)">everywhere</span></h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 460px">The same six models on four services. A different winner every time, so the right question is never "which model is best", but "best at what we write".</p>
+<span class="lbl" style="color: #55524A">Example data · made-up services</span>
+</div>
+<div style="overflow-x: auto; border: 1px solid #111111">
+<table class="hm" style="width: 100%; min-width: 560px">
+<thead><tr>
+<th scope="col" style="width: 24%; padding: 14px 16px"><span class="lbl">Model</span></th>
+<th scope="col" style="width: 19%; padding: 14px 16px"><span class="lbl">checkout</span></th>
+<th scope="col" style="width: 19%; padding: 14px 16px"><span class="lbl">pipelines</span></th>
+<th scope="col" style="width: 19%; padding: 14px 16px"><span class="lbl">billing</span></th>
+<th scope="col" style="width: 19%; padding: 14px 16px"><span class="lbl">web-app</span></th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="padding: 16px"><span class="cond" style="font-size: 22px">Fable 5.2</span></th><td style="background: #D7FF3A"><div class="mono" style="padding: 16px; font-size: 24px; font-weight: 700">85 ★</div></td><td><div class="mono" style="padding: 16px; font-size: 24px">66</div></td><td><div class="mono" style="padding: 16px; font-size: 24px">74</div></td><td><div class="mono" style="padding: 16px; font-size: 24px">88</div></td></tr>
+<tr><th scope="row" style="padding: 16px"><span class="cond" style="font-size: 22px">GPT-5.5</span></th><td><div class="mono" style="padding: 16px; font-size: 24px">83</div></td><td style="background: #D7FF3A"><div class="mono" style="padding: 16px; font-size: 24px; font-weight: 700">72 ★</div></td><td><div class="mono" style="padding: 16px; font-size: 24px">71</div></td><td><div class="mono" style="padding: 16px; font-size: 24px">86</div></td></tr>
+<tr><th scope="row" style="padding: 16px"><span class="cond" style="font-size: 22px">Opus 5.5</span></th><td><div class="mono" style="padding: 16px; font-size: 24px">81</div></td><td><div class="mono" style="padding: 16px; font-size: 24px">68</div></td><td style="background: #D7FF3A"><div class="mono" style="padding: 16px; font-size: 24px; font-weight: 700">79 ★</div></td><td><div class="mono" style="padding: 16px; font-size: 24px">84</div></td></tr>
+<tr><th scope="row" style="padding: 16px"><span class="cond" style="font-size: 22px">Sonnet 5.5</span></th><td><div class="mono" style="padding: 16px; font-size: 24px">77</div></td><td><div class="mono" style="padding: 16px; font-size: 24px">71</div></td><td><div class="mono" style="padding: 16px; font-size: 24px">70</div></td><td><div class="mono" style="padding: 16px; font-size: 24px">83</div></td></tr>
+<tr><th scope="row" style="padding: 16px"><span class="cond" style="font-size: 22px">Gemini 3.1 Pro</span></th><td><div class="mono" style="padding: 16px; font-size: 24px">73</div></td><td><div class="mono" style="padding: 16px; font-size: 24px">69</div></td><td><div class="mono" style="padding: 16px; font-size: 24px">66</div></td><td style="background: #D7FF3A"><div class="mono" style="padding: 16px; font-size: 24px; font-weight: 700">89 ★</div></td></tr>
+<tr><th scope="row" style="padding: 16px"><span class="cond" style="font-size: 22px">Haiku 5.5</span></th><td><div class="mono" style="padding: 16px; font-size: 24px; color: #55524A">52</div></td><td><div class="mono" style="padding: 16px; font-size: 24px; color: #55524A">49</div></td><td><div class="mono" style="padding: 16px; font-size: 24px; color: #55524A">61</div></td><td><div class="mono" style="padding: 16px; font-size: 24px; color: #55524A">70</div></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="rules" style="background: #111111; color: #F2F0EA; padding: clamp(56px, 7.6vw, 110px) clamp(18px, 2.2vw, 32px)">
+<div style="max-width: 1376px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<h2 class="cond" style="margin: 0; font-size: clamp(34px, 7.78vw, 112px); line-height: 0.88">Rules of the <span class="it" style="font-size: clamp(37px, 8.61vw, 124px); color: #D7FF3A">game</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 0 48px">
+<div style="border-top: 1px solid #45433D; padding: 24px 0 36px; display: flex; gap: 20px"><span class="mono" style="color: #D7FF3A; font-size: 14px">R1</span><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 22px; font-weight: 700">No peeking</span><span style="font-size: 16px; line-height: 1.55; color: #A8A59C">A sealed container with the code and the bug report. No Git history, no task files, no real fix.</span></div></div>
+<div style="border-top: 1px solid #45433D; padding: 24px 0 36px; display: flex; gap: 20px"><span class="mono" style="color: #D7FF3A; font-size: 14px">R2</span><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 22px; font-weight: 700">Hands off the tests</span><span style="font-size: 16px; line-height: 1.55; color: #A8A59C">Edits to tests are thrown away and the real ones restored before scoring.</span></div></div>
+<div style="border-top: 1px solid #45433D; padding: 24px 0 36px; display: flex; gap: 20px"><span class="mono" style="color: #D7FF3A; font-size: 14px">R3</span><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 22px; font-weight: 700">Break nothing</span><span style="font-size: 16px; line-height: 1.55; color: #A8A59C">The failing test must pass, and every test that passed before must still pass.</span></div></div>
+<div style="border-top: 1px solid #45433D; padding: 24px 0 36px; display: flex; gap: 20px"><span class="mono" style="color: #D7FF3A; font-size: 14px">R4</span><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 22px; font-weight: 700">The referee is checked too</span><span style="font-size: 16px; line-height: 1.55; color: #A8A59C">The real fix must score 100% and a do-nothing agent 0%, or the run doesn't count.</span></div></div>
+<div style="border-top: 1px solid #45433D; padding: 24px 0 36px; display: flex; gap: 20px"><span class="mono" style="color: #D7FF3A; font-size: 14px">R5</span><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 22px; font-weight: 700">Fresh bugs only, if you like</span><span style="font-size: 16px; line-height: 1.55; color: #A8A59C">Keep fixes newer than a model's training cutoff, so nothing is remembered.</span></div></div>
+<div style="border-top: 1px solid #45433D; padding: 24px 0 36px; display: flex; gap: 20px"><span class="mono" style="color: #D7FF3A; font-size: 14px">R6</span><div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 22px; font-weight: 700">Your code stays home</span><span style="font-size: 16px; line-height: 1.55; color: #A8A59C">Runs happen on your machine or in your CI, with your own API keys.</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="start" style="padding: clamp(56px, 7.6vw, 110px) clamp(18px, 2.2vw, 32px); border-bottom: 1px solid #111111">
+<div style="max-width: 1376px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; align-items: center">
+<h2 class="cond" style="margin: 0; font-size: clamp(29px, 6.67vw, 96px); line-height: 0.88">Three lines, <span class="it" style="font-size: clamp(32px, 7.36vw, 106px)">any</span> agent</h2>
+<div class="mono" style="background: #111111; color: #F2F0EA; padding: 28px 30px; font-size: 15px; line-height: 2; overflow-x: auto; white-space: nowrap">
+<div><span style="color: #D7FF3A">$</span> pip install hindfix</div>
+<div><span style="color: #D7FF3A">$</span> hindfix all . --agent sonnet --agent gpt-5.5 --sandbox docker</div>
+<div style="color: #A8A59C">mined 61 · validated 48 · running 2 agents</div>
+<div><span style="color: #D7FF3A">$</span> open .hindfix/report.html</div>
+</div>
+</div>
+</section>
+
+<section style="padding: clamp(56px, 7.6vw, 110px) clamp(18px, 2.2vw, 32px) 90px">
+<div style="max-width: 1376px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<h2 class="cond" style="margin: 0; font-size: clamp(48px, 11.11vw, 160px); line-height: 0.86">Know before<br>you <span class="it hl" style="font-size: clamp(53px, 12.22vw, 176px)">switch</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 40px; align-items: end">
+<p style="margin: 0; font-size: 20px; line-height: 1.5; max-width: 520px">The team dashboard reruns your benchmark on every model release, and tells you when a new one is better on your code. Coming soon.</p>
+<form style="display: flex; flex-direction: column; gap: 10px">
+<label for="email" class="lbl">Work email</label>
+<div style="display: flex; flex-wrap: wrap; gap: 0; border: 1px solid #111111">
+<input id="email" type="email" placeholder="you@company.com" style="flex: 1 1 220px; min-height: 60px; border: none; background: #F2F0EA; color: #111111; padding: 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 16px">
+<button type="button" class="mono" style="min-height: 60px; padding: 0 26px; border: none; background: #111111; color: #F2F0EA; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer">Join waitlist</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #111111; padding: 24px clamp(18px, 2.2vw, 32px)">
+<div style="max-width: 1376px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<span class="lbl">hindfix · benchmarks from your own history</span>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 24px"><a class="navl" href="#tape">The idea</a><a class="navl" href="#scores">Scores</a><a class="navl" href="#start">Docs</a><a class="navl" href="#scores">Example scores</a></nav>
+</div>
+</footer>
+</div>
+</body></html>
