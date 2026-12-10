@@ -33,6 +33,12 @@ nav[aria-label=Main]{gap:16px !important}
 .vcard{box-shadow:6px 6px 0 #111111}
 .hl{padding:0 4px}
 }
+@media (max-width:720px){
+.tapewrap{overflow:visible !important}
+.tape{min-width:0 !important;grid-template-columns:1fr !important}
+.tape>div{min-height:0 !important;border-right:none !important;border-bottom:1px solid #45433D;padding:12px 14px !important;flex-direction:row !important;flex-wrap:wrap;align-items:baseline;gap:4px 12px !important}
+.tape>div>span:last-child{flex-basis:100%}
+}
 .hm{border-collapse:separate;border-spacing:0;overflow:clip}
 .hm th,.hm td{border-right:1px solid #111111;border-bottom:1px solid #111111;padding:0;text-align:left;vertical-align:middle}
 .hm tbody tr:last-child td,.hm tbody tr:last-child th{border-bottom:none}
@@ -85,8 +91,8 @@ hindfix
 <section id="tape" style="background: #111111; color: #F2F0EA; padding: 40px clamp(18px, 2.2vw, 32px) 44px">
 <div style="max-width: 1376px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><span class="lbl" style="color: #A8A59C">northwind/checkout-service · main · example</span><span class="lbl" style="color: #D7FF3A">◀◀ rewinding to c03e7d</span></div>
-<div style="overflow-x: auto">
-<div style="min-width: 1100px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-top: 1px solid #45433D">
+<div class="tapewrap" style="overflow-x: auto">
+<div class="tape" style="min-width: 1100px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-top: 1px solid #45433D">
 <div style="border-right: 1px solid #45433D; padding: 18px 14px 0; display: flex; flex-direction: column; gap: 8px; min-height: 150px"><span class="mono" style="font-size: 12px; color: #A8A59C">08 Nov</span><span class="mono" style="font-size: 13px">e4a1c9</span><span style="font-size: 14px; color: #A8A59C">feat: wallet top-ups</span></div>
 <div style="border-right: 1px solid #45433D; padding: 18px 14px 0; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: #A8A59C">09 Nov</span><span class="mono" style="font-size: 13px">a91f2c</span><span style="font-size: 14px; color: #A8A59C">feat: save cards for later</span></div>
 <div style="border-right: 1px solid #45433D; padding: 18px 14px 0; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: #A8A59C">10 Nov</span><span class="mono" style="font-size: 13px">5d0b77</span><span style="font-size: 14px; color: #A8A59C">chore: bump stripe sdk</span></div>
