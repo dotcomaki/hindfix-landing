@@ -39,6 +39,10 @@ nav[aria-label=Main]{gap:16px !important}
 .tape>div{min-height:0 !important;border-right:none !important;border-bottom:1px solid #45433D;padding:12px 14px !important;flex-direction:row !important;flex-wrap:wrap;align-items:baseline;gap:4px 12px !important}
 .tape>div>span:last-child{flex-basis:100%}
 }
+@media (max-width:720px){
+.term{white-space:normal !important;overflow-wrap:anywhere;font-size:13px !important;line-height:1.6 !important;padding:20px 18px !important}
+.term>div{padding-left:1.4em;text-indent:-1.4em;margin-bottom:8px}
+}
 .hm{border-collapse:separate;border-spacing:0;overflow:clip}
 .hm th,.hm td{border-right:1px solid #111111;border-bottom:1px solid #111111;padding:0;text-align:left;vertical-align:middle}
 .hm tbody tr:last-child td,.hm tbody tr:last-child th{border-bottom:none}
@@ -184,7 +188,7 @@ hindfix
 <section id="start" style="padding: clamp(56px, 7.6vw, 110px) clamp(18px, 2.2vw, 32px); border-bottom: 1px solid #111111">
 <div style="max-width: 1376px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px; align-items: center">
 <h2 class="cond" style="margin: 0; font-size: clamp(29px, 6.67vw, 96px); line-height: 0.88">Three lines, <span class="it" style="font-size: clamp(32px, 7.36vw, 106px)">any</span> agent</h2>
-<div class="mono" style="background: #111111; color: #F2F0EA; padding: 28px 30px; font-size: 15px; line-height: 2; overflow-x: auto; white-space: nowrap">
+<div class="mono term" style="background: #111111; color: #F2F0EA; padding: 28px 30px; font-size: 15px; line-height: 2; overflow-x: auto; white-space: nowrap">
 <div><span style="color: #D7FF3A">$</span> pip install hindfix</div>
 <div><span style="color: #D7FF3A">$</span> hindfix all . --agent sonnet --agent gpt-5.5 --sandbox docker</div>
 <div style="color: #A8A59C">mined 61 · validated 48 · running 2 agents</div>
