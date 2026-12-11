@@ -55,9 +55,11 @@ nav[aria-label=Main]{gap:16px !important}
 }
 @media (max-width:720px){
 .wl{flex-direction:column;gap:10px !important;border:none !important}
-.wl input{flex:none !important;width:100%;border:1px solid #111111 !important}
+.wl input{flex:none !important;width:100%;max-width:100%;min-width:0;box-sizing:border-box;border:1px solid #111111 !important}
+.wl button{box-sizing:border-box}
 .wl button{width:100%}
 }
+html,body{overflow-x:clip;max-width:100%}
 .hm{border-collapse:separate;border-spacing:0;overflow:clip}
 .hm th,.hm td{border-right:1px solid #111111;border-bottom:1px solid #111111;padding:0;text-align:left;vertical-align:middle}
 .hm tbody tr:last-child td,.hm tbody tr:last-child th{border-bottom:none}
